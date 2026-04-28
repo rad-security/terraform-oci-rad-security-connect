@@ -6,7 +6,7 @@ A Terraform module that establishes secure connectivity between your Oracle Clou
 
 This module provisions an OCI user, group, and read-only IAM policy at tenancy scope, generates an RSA API signing keypair locally, uploads the public key to OCI as an API key, and registers the credentials with RAD Security's platform.
 
-Unlike the AWS, GCP, and Azure modules, OCI does not currently support credential-less federation through Steampipe (the data collector RAD uses for OCI). The customer's RSA private key is therefore transmitted to RAD Security at registration time and stored in AWS Secrets Manager (KMS-encrypted). RAD Security never exposes the private key after registration; only the secret ARN is referenced thereafter.
+Unlike the AWS, GCP, and Azure modules, OCI support at RAD does not currently support credential-less federation. The customer's RSA private key is therefore transmitted to RAD Security at registration time and stored in AWS Secrets Manager (KMS-encrypted). RAD Security never exposes the private key after registration; only the secret ARN is referenced thereafter.
 
 ## Installation
 

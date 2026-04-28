@@ -7,6 +7,9 @@ resource "oci_identity_user" "rad_security" {
   compartment_id = local.tenancy_ocid
   name           = var.user_name
   description    = "User for RAD Security to read tenancy resources"
+  # Required by tenancies using Identity Domains (IDCS). Synthetic
+  # non-deliverable address — this user is API-only and never receives mail.
+  email = "noreply@rad.security"
 }
 
 resource "oci_identity_group" "rad_security" {
