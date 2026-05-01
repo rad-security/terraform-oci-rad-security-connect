@@ -19,7 +19,7 @@ terraform {
     }
     rad-security = {
       source  = "rad-security/rad-security"
-      version = ">= 1.1.6"
+      version = ">= 1.1.8"
     }
   }
 }
